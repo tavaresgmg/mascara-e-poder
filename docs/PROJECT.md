@@ -1,61 +1,29 @@
-# Projeto: Jogo das Mascaras
+# Máscara e Poder
 
-## Visao
-Jogo 2D side-scroller em um Brasil distopico entre os seculos XIX e XX (Goias), em clima de coronelismo.
-O jogador comeca mascarado e pode seguir dois caminhos: absorver mascaras (ofensivo) ou libertar mascaras (defensivo).
-O final e determinado pela proporcao entre mascaras absorvidas e removidas.
+O jogo se passa no Arraial do Cabresto, em uma versão distópica de Goiás. A história começa no [prólogo](../scenes/menu.lua). O jogador usa uma máscara e enfrenta os capangas de Coronellis até chegar a João Facão.
 
-## Premissa narrativa
-- O Coronel Supremo domina todos atraves de mascaras.
-- As mascaras possuem entidades que precisam ser mortas para libertar as pessoas.
-- O jogador pode se tornar o novo receptaculo (final ruim) ou libertar o povo (final bom).
+## Progressão
 
-## Loop principal
-- Combate (bater, pulo, dash)
-- Absorver ou libertar mascaras
-- Progredir por bosses e ganhar habilidades
+A [sequência de fases](../data/levels/index.lua) liga cinco mapas. Cada trecho verifica os inimigos e chefes que precisam ser derrotados antes de liberar a passagem. A vida, as habilidades, as cargas de especial e o histórico das máscaras passam de uma fase para a seguinte.
 
-## Sistemas-chave
-- Player com modo ofensivo/defensivo
-- Contadores de mascaras e especiais
-- Habilidades de boss (max 3 ativas)
-- Boss final com bifurcacao de final
+No modo ofensivo, derrotar inimigos comuns absorve máscaras. Três absorções carregam o especial. O modo defensivo liberta as máscaras e exige cinco libertações. A [regra do desfecho](../systems/progression.lua) compara os dois contadores após a derrota de João Facão.
 
-## Controles
-- Mover: A/D ou setas
-- Pulo: Space
-- Dash: Shift
-- Ataque: J, K ou X
-- Especial: R
-- Trocar arma: Q
-- Interagir: E
+**Limitação conhecida.** O ponto de interação para retirar a máscara foi definido na [base dos mapas](../data/levels/base.lua). Ele cairia no início da [segunda fase](../data/levels/level02.lua), que o desativa. Na [quinta fase](../data/levels/level05.lua), ele fica além do limite da arena. Por isso, a campanha normal não oferece a escolha a tempo de acumular libertações. O código contém dois desfechos, mas só o caminho ofensivo foi confirmado em uma partida contínua.
 
-## Status
-MVP jogavel com placeholders e fluxo completo de combate, progressao e finais.
+## Onde encontrar cada sistema
 
-## Temporarios (TODO)
-- Fonte fallback default em ui/hud.lua (substituir por fonte real em assets/fonts).
-- Fases carregadas via scenes/level.lua + data/levels/* (avaliar Tiled + STI).
-- Sem sistema de save/progressao externo (avaliar bitser).
-- Expandir cargo para imagens/sons (fonts ja via cargo).
-- Hot reload em dev via lurker integrado (validar no fluxo de trabalho).
+| Área | Arquivos |
+| --- | --- |
+| Entrada do jogo e controles | [main.lua](../main.lua) e [core/app.lua](../core/app.lua) |
+| Fases, arenas e transições | [data/levels](../data/levels/) e [scenes/level.lua](../scenes/level.lua) |
+| Pulo duplo, tolerância ao salto e avanço rápido | [systems/movement.lua](../systems/movement.lua) |
+| Ataques e habilidades | [systems/combat.lua](../systems/combat.lua) e [data/abilities.lua](../data/abilities.lua) |
+| Chefes e padrões de ataque | [data/bosses.lua](../data/bosses.lua) e [entities/boss.lua](../entities/boss.lua) |
+| Vida, armas e especial na tela | [ui/hud.lua](../ui/hud.lua) |
+| Fim de jogo e nova tentativa | [scenes/final.lua](../scenes/final.lua) e [scenes/gameover.lua](../scenes/gameover.lua) |
 
-## UI/UX
-- Menu minimalista com selecao por setas/WASD
-- Tela Sobre separada com premissa curta
-- HUD sem painel de dicas durante gameplay
-- HUD compacta com foco em HP, especial e habilidades
+## Teste da campanha
 
-## Mecânicas (atual)
-- Pulo duplo + coyote time + jump buffer
-- IA de inimigos com estados e ataque por janela
-- Fase segmentada por arenas com gates
+Uma partida automatizada no LÖVE 11.5 simulou o teclado desde o menu, com as regras de combate originais. Passou pelas cinco fases sem reiniciar, acumulou 30 máscaras absorvidas e terminou com 10 pontos de vida. Os mapas usam aleatoriedade, então a disposição das plataformas pode variar.
 
-## Bibliotecas
-- bump.lua (colisao)
-- baton (input)
-- HUMP (camera + gamestate)
-- lurker + lume (hot reload dev)
-- cargo (assets manager)
-- anim8 (animacoes; aguardando sprites)
-- sfxr.lua (SFX temporario; substituir por assets)
+[Voltar ao README](../README.md)
