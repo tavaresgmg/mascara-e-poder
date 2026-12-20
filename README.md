@@ -1,10 +1,14 @@
-# Jogo Jam (LOVE)
+# Global Game Jam
 
-Template 2D side-scroller feito 100% via codigo (Lua + LOVE), pronto para JAM.
+Base para um jogo 2D de rolagem lateral, desenvolvida em Lua com LÖVE. Inclui movimentação, combate e troca de cenas.
 
-## Como rodar
+[Visão geral](docs/PROJECT.md) · [Próximos passos](docs/ROADMAP.md) · [Histórico](docs/CHANGELOG.md)
 
-```
+## Execução local
+
+Com LÖVE instalado, execute na raiz do projeto.
+
+```sh
 love .
 ```
 
@@ -28,29 +32,23 @@ make check
 - Voltar ao menu: Esc
 - Tela cheia: F11 ou Alt+Enter
 
-## Estrutura
+## Guia do código
 
 ```
-assets/        Audio, sprites e tiles
+assets/        Áudio, sprites e tiles
 config/        Constantes e settings
-core/          Loop, input, camera, fisica, cenas
-data/          Definicao de bosses e habilidades
+core/          Loop, input, câmera, física, cenas
+data/          Definição de bosses e habilidades
 entities/      Player, inimigos, bosses
-systems/       Movimento, combate, AI, progressao
+systems/       Movimento, combate, AI, progressão
 scenes/        Menu, fase e final
 ui/            HUD
-support/       Funcoes simples de math
+support/       Funções matemáticas
 main.lua       Entrada do jogo
 ```
 
-## Proximo passo rapido
+## Como adaptar o jogo
 
 - Trocar sprites do player/inimigo
 - Ajustar constantes em config/constants.lua
 - Adicionar novas fases em scenes/
-
-## Docs
-
-- docs/PROJECT.md (visao geral)
-- docs/ROADMAP.md (80/20)
-- docs/CHANGELOG.md
